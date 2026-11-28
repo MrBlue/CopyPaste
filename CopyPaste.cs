@@ -881,7 +881,7 @@ namespace Oxide.Plugins
                 if (connections == null)
                     continue;
 
-                for (var j = 0; j < connections.Count; j++)
+                for (var j = 0; j < connections.Length; j++)
                 {
                     var neighbor = connections[j].owner as BuildingBlock;
                     if (neighbor != null && neighbor.IsValid() && !houseList.Contains(neighbor) && scannedPositions.Add(neighbor.transform.position))
@@ -2018,7 +2018,7 @@ namespace Oxide.Plugins
                 {
                     EntityLink link = links[j];
                     ConstructionSocket socket = link.socket as ConstructionSocket;
-                    if (socket == null || !socket.male || link.connections.Count != 0 || !IsFloorFrameSocket(socket))
+                    if (socket == null || !socket.male || link.connections.Length != 0 || !IsFloorFrameSocket(socket))
                         continue;
 
                     if (floorFrameTargets == null)
